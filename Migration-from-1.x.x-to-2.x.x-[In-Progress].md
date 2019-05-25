@@ -1,6 +1,6 @@
 ## Polyfill only when required
 
-Library is used to ship with polyfills for **fetch** and **promise** and now we took a smart decision not to ship the polyfills neither to import them into the code. This gives more space for the users of the library to take actions regarding polyfills according to their need.
+Library was shipping with polyfills for **fetch** and **promise** and now we took a smart decision not to ship the polyfills neither to import them into the code. This gives more space for the users of the library to take actions regarding polyfills according to their need.
 
 Having said that, this particular code change requires some ground work from your side.
 * Node environment - if you are using the library in node server you want polyfill [`fetch`](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API).
@@ -50,7 +50,7 @@ Should be change to code in 2.x.x like,
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@microsoft/microsoft-graph-client/lib/graph-js-sdk.js"></script>
 
 <!--
-    If your application's supported browsers doesn't have support for polyfill, fetch then add the below files
+    If your application's supported browsers doesn't have support for promise, fetch then add the below lines to your html file
     NOTE: The polyfills are not restricted to below, you can add your own choice of polyfills
 -->
 
@@ -59,4 +59,136 @@ Should be change to code in 2.x.x like,
 
 <!-- polyfilling fetch -->
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/whatwg-fetch/dist/fetch.umd.min.js"></script>
+```
+
+## Getting Raw Response
+
+When making request using [callback](https://github.com/microsoftgraph/msgraph-sdk-javascript/blob/dev/docs/CallingPattern.md#callback-based-calling) method [raw response](https://developer.mozilla.org/en-US/docs/Web/API/Response) is not passed as the param to the callback, instead get the same by using [`.responseType(ResponseType.RAW)`](https://github.com/microsoftgraph/msgraph-sdk-javascript/blob/dev/docs/GettingRawResponse.md#getting-raw-response-by-setting-responsetype)
+
+Code in 1.x.x,
+
+```typescript
+client
+    .api('/me')
+    .get((err, res, rawResponse) => {
+        console.log(rawResponse);
+    });
+```
+
+Should be changed to code in 2.x.x like,
+
+
+```typescript
+client
+    .api('/me')
+    .responseType(ResponseType.RAW)
+    .get((err, rawResponse) => {
+        console.log(rawResponse);
+    });
+```
+
+## Initializing AuthenticationProvider for MSAL
+
+Code in 1.x.x,
+
+```typescript
+const clientId = "your_client_id"; // Client Id of the registered application
+const callback = (errorDesc, token, error, tokenType) => {};
+const options = {
+	redirectUri: "Your redirect URI",
+};
+const graphScopes = ["user.read", "mail.send"]; // An array of graph scopes
+
+const userAgentApplication = new Msal.UserAgentApplication(clientId, undefined, callback, options);
+const authProvider = new MicrosoftGraph.MSALAuthenticationProvider(userAgentApplication, graphScopes);
+```
+
+or 
+
+```typescript
+const clientId = "your_client_id"; // Client Id of the registered application
+const callback = (errorDesc, token, error, tokenType) => {};
+// An Optional options for initializing the MSAL @see https://github.com/AzureAD/microsoft-authentication-library-for-js/wiki/MSAL-basics#configuration-options
+const options = {
+	redirectUri: "Your redirect URI",
+};
+const graphScopes = ["user.read", "mail.send"]; // An array of graph scopes
+
+// Initialize the MSAL @see https://github.com/AzureAD/microsoft-authentication-library-for-js/wiki/MSAL-basics#initialization-of-msal
+const userAgentApplication = new Msal.UserAgentApplication(clientId, undefined, callback, options);
+const authProvider = new MicrosoftGraph.MSALAuthenticationProvider(userAgentApplication, graphScopes);
+```
+
+Should be changed to code in 2.x.x like,
+
+```typescript
+const msalConfig = {
+	auth: {
+		clientId: "your_client_id"; // Client Id of the registered application
+		redirectUri: "your_redirect_uri",
+	},
+};
+const graphScopes = ["user.read", "mail.send"]; // An array of graph scopes
+
+const msalInstance = new Msal.UserAgentApplication(msalConfig);
+const options = new MicrosoftGraph.ImplicitMSALAuthenticationProviderOptions(graphScopes);
+const authProvider = new MicrosoftGraph.ImplicitMSALAuthenticationProvider(msalInstance, options);
+```
+
+Code in 1.x.x,
+
+```typescript
+import { UserAgentApplication } from "msal";
+
+import { MSALAuthenticationProvider } from "./node_modules/@microsoft/microsoft-graph-client/lib/src/MSALAuthenticationProvider";
+
+const clientId = "your_client_id"; // Client Id of the registered application
+const callback = (errorDesc, token, error, tokenType) => {};
+const options = {
+	redirectUri: "Your redirect URI",
+};
+const graphScopes = ["user.read", "mail.send"]; // An array of graph scopes
+
+const userAgentApplication = new UserAgentApplication(clientId, undefined, callback, options);
+const authProvider = new MSALAuthenticationProvider(userAgentApplication, scopes);
+```
+
+or
+
+```typescript
+import { UserAgentApplication } from "msal";
+
+import { MSALAuthenticationProvider } from "./node_modules/@microsoft/microsoft-graph-client/lib/src/MSALAuthenticationProvider";
+
+const clientId = "your_client_id"; // Client Id of the registered application
+const callback = (errorDesc, token, error, tokenType) => {};
+// An Optional options for initializing the MSAL @see https://github.com/AzureAD/microsoft-authentication-library-for-js/wiki/MSAL-basics#configuration-options
+const options = {
+	redirectUri: "Your redirect URI",
+};
+const graphScopes = ["user.read", "mail.send"]; // An array of graph scopes
+
+// Initialize the MSAL @see https://github.com/AzureAD/microsoft-authentication-library-for-js/wiki/MSAL-basics#initialization-of-msal
+const userAgentApplication = new UserAgentApplication(clientId, undefined, callback, options);
+const authProvider = new MSALAuthenticationProvider(userAgentApplication, scopes);
+```
+
+Should be changed to code in 2.x.x like,
+
+```typescript
+import { UserAgentApplication } from "msal";
+
+import { ImplicitMSALAuthenticationProvider } from "./node_modules/@microsoft/microsoft-graph-client/lib/src/ImplicitMSALAuthenticationProvider";
+
+const msalConfig = {
+	auth: {
+		clientId: "your_client_id"; // Client Id of the registered application
+		redirectUri: "your_redirect_uri",
+	},
+};
+const graphScopes = ["user.read", "mail.send"]; // An array of graph scopes
+
+const msalInstance = new UserAgentApplication(msalConfig);
+const options = new MicrosoftGraph.ImplicitMSALAuthenticationProviderOptions(graphScopes);
+const authProvider = new ImplicitMSALAuthenticationProvider(msalInstance, options);
 ```
