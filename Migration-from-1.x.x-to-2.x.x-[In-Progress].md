@@ -92,15 +92,12 @@ client
 Code in 1.x.x,
 
 ```typescript
-const clientId = "your_client_id"; // Client Id of the registered application
-const callback = (errorDesc, token, error, tokenType) => {};
+const clientID = "your_client_id"; // Client Id of the registered application
+const graphScopes = ["user.read", "mail.send"]; // An array of graph scopes
 const options = {
 	redirectUri: "Your redirect URI",
 };
-const graphScopes = ["user.read", "mail.send"]; // An array of graph scopes
-
-const userAgentApplication = new Msal.UserAgentApplication(clientId, undefined, callback, options);
-const authProvider = new MicrosoftGraph.MSALAuthenticationProvider(userAgentApplication, graphScopes);
+const authProvider = new MicrosoftGraph.MSALAuthenticationProvider(clientId, graphScopes, options);
 ```
 
 or 
@@ -108,13 +105,10 @@ or
 ```typescript
 const clientId = "your_client_id"; // Client Id of the registered application
 const callback = (errorDesc, token, error, tokenType) => {};
-// An Optional options for initializing the MSAL @see https://github.com/AzureAD/microsoft-authentication-library-for-js/wiki/MSAL-basics#configuration-options
 const options = {
 	redirectUri: "Your redirect URI",
 };
 const graphScopes = ["user.read", "mail.send"]; // An array of graph scopes
-
-// Initialize the MSAL @see https://github.com/AzureAD/microsoft-authentication-library-for-js/wiki/MSAL-basics#initialization-of-msal
 const userAgentApplication = new Msal.UserAgentApplication(clientId, undefined, callback, options);
 const authProvider = new MicrosoftGraph.MSALAuthenticationProvider(userAgentApplication, graphScopes);
 ```
@@ -138,19 +132,14 @@ const authProvider = new MicrosoftGraph.ImplicitMSALAuthenticationProvider(msalI
 Code in 1.x.x,
 
 ```typescript
-import { UserAgentApplication } from "msal";
-
 import { MSALAuthenticationProvider } from "./node_modules/@microsoft/microsoft-graph-client/lib/src/MSALAuthenticationProvider";
 
 const clientId = "your_client_id"; // Client Id of the registered application
-const callback = (errorDesc, token, error, tokenType) => {};
+const graphScopes = ["user.read", "mail.send"]; // An array of graph scopes
 const options = {
 	redirectUri: "Your redirect URI",
 };
-const graphScopes = ["user.read", "mail.send"]; // An array of graph scopes
-
-const userAgentApplication = new UserAgentApplication(clientId, undefined, callback, options);
-const authProvider = new MSALAuthenticationProvider(userAgentApplication, scopes);
+const authProvider = new MSALAuthenticationProvider(clientId, scopes, options);
 ```
 
 or
@@ -162,13 +151,10 @@ import { MSALAuthenticationProvider } from "./node_modules/@microsoft/microsoft-
 
 const clientId = "your_client_id"; // Client Id of the registered application
 const callback = (errorDesc, token, error, tokenType) => {};
-// An Optional options for initializing the MSAL @see https://github.com/AzureAD/microsoft-authentication-library-for-js/wiki/MSAL-basics#configuration-options
 const options = {
 	redirectUri: "Your redirect URI",
 };
 const graphScopes = ["user.read", "mail.send"]; // An array of graph scopes
-
-// Initialize the MSAL @see https://github.com/AzureAD/microsoft-authentication-library-for-js/wiki/MSAL-basics#initialization-of-msal
 const userAgentApplication = new UserAgentApplication(clientId, undefined, callback, options);
 const authProvider = new MSALAuthenticationProvider(userAgentApplication, scopes);
 ```
