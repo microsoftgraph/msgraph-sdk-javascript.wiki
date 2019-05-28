@@ -1,4 +1,4 @@
-**For list of changes refer [this](./2.0.0-Preview-Changes.md) page**
+**For list of changes refer [this](https://github.com/microsoftgraph/msgraph-sdk-javascript/wiki/2.0.0-Preview-Changes) page**
 
 ## Polyfill only when required
 
@@ -123,7 +123,7 @@ const options = {
 const authProvider = new MicrosoftGraph.MSALAuthenticationProvider(clientId, graphScopes, options);
 ```
 
-or 
+or
 
 ```typescript
 const clientId = "your_client_id"; // Client Id of the registered application
