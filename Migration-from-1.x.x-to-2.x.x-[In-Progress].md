@@ -125,7 +125,7 @@ const msalConfig = {
 const graphScopes = ["user.read", "mail.send"]; // An array of graph scopes
 
 const msalInstance = new Msal.UserAgentApplication(msalConfig);
-const options = new MicrosoftGraph.ImplicitMSALAuthenticationProviderOptions(graphScopes);
+const options = new MicrosoftGraph.MSALAuthenticationProviderOptions(graphScopes);
 const authProvider = new MicrosoftGraph.ImplicitMSALAuthenticationProvider(msalInstance, options);
 ```
 
@@ -175,6 +175,6 @@ const msalConfig = {
 const graphScopes = ["user.read", "mail.send"]; // An array of graph scopes
 
 const msalInstance = new UserAgentApplication(msalConfig);
-const options = new MicrosoftGraph.ImplicitMSALAuthenticationProviderOptions(graphScopes);
+const options = new MicrosoftGraph.MSALAuthenticationProviderOptions(graphScopes);
 const authProvider = new ImplicitMSALAuthenticationProvider(msalInstance, options);
 ```
