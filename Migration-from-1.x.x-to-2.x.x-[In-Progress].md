@@ -1,3 +1,5 @@
+**For list of changes refer [this](./2.0.0-Preview-Changes.md) page**
+
 ## Polyfill only when required
 
 Library was shipping with polyfills for **fetch** and **promise** and now we took a smart decision not to ship the polyfills neither to import them into the code. This gives more space for the users of the library to take actions regarding polyfills according to their need.
@@ -45,6 +47,7 @@ Code in 1.x.x,
 ```
 
 Should be change to code in 2.x.x like,
+**[Note: `graph-js-sdk-web.js` and `graph-js-sdk-core.js` are removed and `graph-js-sdk.js` should be used instead.]**
 
 ```html
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@microsoft/microsoft-graph-client/lib/graph-js-sdk.js"></script>
@@ -59,6 +62,26 @@ Should be change to code in 2.x.x like,
 
 <!-- polyfilling fetch -->
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/whatwg-fetch/dist/fetch.umd.min.js"></script>
+```
+
+## New Minified Files
+
+`graph-js-sdk-web.js` and `graph-js-sdk-core.js` files are no longer available, new file named `graph-js-sdk.js` will be shipped along with `graph-es-sdk.js`. Both `graph-js-sdk.js` and `graph-es-sdk.js` will not depend on the [`isomorphic-fetch`](https://www.npmjs.com/package/isomorphic-fetch) and [`es6-promise`](https://www.npmjs.com/package/es6-promise) anymore.
+
+Code in 1.x.x,
+
+```html
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@microsoft/microsoft-graph-client/lib/graph-js-sdk-web.js"></script>
+
+<!--or-->
+
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@microsoft/microsoft-graph-client/lib/graph-js-sdk-core.js"></script>
+```
+
+Should be change to code in 2.x.x like,
+
+```html
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@microsoft/microsoft-graph-client/lib/graph-js-sdk.js"></script>
 ```
 
 ## Getting Raw Response
@@ -114,6 +137,7 @@ const authProvider = new MicrosoftGraph.MSALAuthenticationProvider(userAgentAppl
 ```
 
 Should be changed to code in 2.x.x like,
+**[Note: Params for initializing `UserAgentApplication` got changed and `MSALAuthenticationProvider` is now renamed as `ImplicitMSALAuthenticationProvider`]**
 
 ```typescript
 const msalConfig = {
@@ -160,6 +184,7 @@ const authProvider = new MSALAuthenticationProvider(userAgentApplication, scopes
 ```
 
 Should be changed to code in 2.x.x like,
+**[Note: Params for initializing `UserAgentApplication` got changed and `MSALAuthenticationProvider` is now renamed as `ImplicitMSALAuthenticationProvider`]**
 
 ```typescript
 import { UserAgentApplication } from "msal";
