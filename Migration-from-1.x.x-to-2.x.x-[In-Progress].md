@@ -47,7 +47,7 @@ Code in 1.x.x,
 ```
 
 Should be change to code in 2.x.x like,
-**[Note: `graph-js-sdk-web.js` and `graph-js-sdk-core.js` are removed and `graph-js-sdk.js` should be used instead.]**
+Note: `graph-js-sdk-web.js` and `graph-js-sdk-core.js` are removed and `graph-js-sdk.js` should be used instead.
 
 ```html
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@microsoft/microsoft-graph-client/lib/graph-js-sdk.js"></script>
@@ -137,7 +137,7 @@ const authProvider = new MicrosoftGraph.MSALAuthenticationProvider(userAgentAppl
 ```
 
 Should be changed to code in 2.x.x like,
-**[Note: Params for initializing `UserAgentApplication` got changed and `MSALAuthenticationProvider` is now renamed as `ImplicitMSALAuthenticationProvider`]**
+Note: Params for initializing `UserAgentApplication` got changed and `MSALAuthenticationProvider` is now renamed as `ImplicitMSALAuthenticationProvider`
 
 ```typescript
 const msalConfig = {
