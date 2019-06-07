@@ -7,7 +7,7 @@ Library was shipping with polyfills for **fetch** and **promise** and now we too
 Having said that, this particular code change requires some ground work from your side.
 * Node environment - if you are using the library in node server you want polyfill [`fetch`](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API).
 
-Code in 1.x.x,
+If you have code like this:
 
 ```typescript
 import { Client } from "@microsoft/microsoft-graph-client";
@@ -17,7 +17,7 @@ import { Client } from "@microsoft/microsoft-graph-client";
 const MicrosoftGraph = require("@microsoft/microsoft-graph-client");
 ```
 
-should be changed to code in 2.x.x like,
+Migrate to this:
 
 Note: Choice of fetch polyfill is not restricted to "isomorphic-fetch", you can choose your preferred choice.
 ```cmd
@@ -36,7 +36,7 @@ const MicrosoftGraph = require("@microsoft/microsoft-graph-client");
 
 * Browser Environment - if your are using the library in a web application you might wanna polyfill [fetch](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) [[check compatibility](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API#Browser_compatibility)] and [promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) [[check compatibility](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise#Browser_compatibility)] based on compatibility of browsers in which your application is supported.
 
-Code in 1.x.x,
+If you have code like this:
 
 ```html
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@microsoft/microsoft-graph-client/lib/graph-js-sdk-web.js"></script>
@@ -46,7 +46,7 @@ Code in 1.x.x,
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@microsoft/microsoft-graph-client/lib/graph-js-sdk-core.js"></script>
 ```
 
-Should be change to code in 2.x.x like,
+Migrate to this:
 Note: `graph-js-sdk-web.js` and `graph-js-sdk-core.js` are removed and `graph-js-sdk.js` should be used instead.
 
 ```html
@@ -68,7 +68,7 @@ Note: `graph-js-sdk-web.js` and `graph-js-sdk-core.js` are removed and `graph-js
 
 `graph-js-sdk-web.js` and `graph-js-sdk-core.js` files are no longer available, new file named `graph-js-sdk.js` will be shipped along with `graph-es-sdk.js`. Both `graph-js-sdk.js` and `graph-es-sdk.js` will not depend on the [`isomorphic-fetch`](https://www.npmjs.com/package/isomorphic-fetch) and [`es6-promise`](https://www.npmjs.com/package/es6-promise) anymore.
 
-Code in 1.x.x,
+If you have code like this:
 
 ```html
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@microsoft/microsoft-graph-client/lib/graph-js-sdk-web.js"></script>
@@ -78,7 +78,7 @@ Code in 1.x.x,
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@microsoft/microsoft-graph-client/lib/graph-js-sdk-core.js"></script>
 ```
 
-Should be change to code in 2.x.x like,
+Migrate to this:
 
 ```html
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@microsoft/microsoft-graph-client/lib/graph-js-sdk.js"></script>
@@ -88,7 +88,7 @@ Should be change to code in 2.x.x like,
 
 When making request using [callback](https://github.com/microsoftgraph/msgraph-sdk-javascript/blob/dev/docs/CallingPattern.md#callback-based-calling) method [raw response](https://developer.mozilla.org/en-US/docs/Web/API/Response) is not passed as the param to the callback, instead get the same by using [`.responseType(ResponseType.RAW)`](https://github.com/microsoftgraph/msgraph-sdk-javascript/blob/dev/docs/GettingRawResponse.md#getting-raw-response-by-setting-responsetype)
 
-Code in 1.x.x,
+If you have code like this:
 
 ```typescript
 client
@@ -98,7 +98,7 @@ client
     });
 ```
 
-Should be changed to code in 2.x.x like,
+Migrate to this:
 
 
 ```typescript
@@ -112,7 +112,7 @@ client
 
 ## Initializing AuthenticationProvider for MSAL
 
-Code in 1.x.x,
+If you have code like this:
 
 ```typescript
 const clientID = "your_client_id"; // Client Id of the registered application
@@ -136,7 +136,7 @@ const userAgentApplication = new Msal.UserAgentApplication(clientId, undefined, 
 const authProvider = new MicrosoftGraph.MSALAuthenticationProvider(userAgentApplication, graphScopes);
 ```
 
-Should be changed to code in 2.x.x like,
+Migrate to this:
 Note: Params for initializing `UserAgentApplication` got changed and `MSALAuthenticationProvider` is now renamed as `ImplicitMSALAuthenticationProvider`
 
 ```typescript
@@ -153,7 +153,7 @@ const options = new MicrosoftGraph.MSALAuthenticationProviderOptions(graphScopes
 const authProvider = new MicrosoftGraph.ImplicitMSALAuthenticationProvider(msalInstance, options);
 ```
 
-Code in 1.x.x,
+If you have code like this:
 
 ```typescript
 import { MSALAuthenticationProvider } from "./node_modules/@microsoft/microsoft-graph-client/lib/src/MSALAuthenticationProvider";
@@ -183,7 +183,7 @@ const userAgentApplication = new UserAgentApplication(clientId, undefined, callb
 const authProvider = new MSALAuthenticationProvider(userAgentApplication, scopes);
 ```
 
-Should be changed to code in 2.x.x like,
+Migrate to this:
 **[Note: Params for initializing `UserAgentApplication` got changed and `MSALAuthenticationProvider` is now renamed as `ImplicitMSALAuthenticationProvider`]**
 
 ```typescript
@@ -202,4 +202,97 @@ const graphScopes = ["user.read", "mail.send"]; // An array of graph scopes
 const msalInstance = new UserAgentApplication(msalConfig);
 const options = new MicrosoftGraph.MSALAuthenticationProviderOptions(graphScopes);
 const authProvider = new ImplicitMSALAuthenticationProvider(msalInstance, options);
+```
+
+## Default Content-Type for put request
+
+The default Content-Type for a put request is changed from `application/octet-stream` to `application/json`. So if you have a code that depend on streaming the payload to the server, switch to putStream instead
+
+If you have code like this:
+
+```typescript
+let readStream = fs.createReadStream("<FILE_PATH>");
+client
+    .api('/me/drive/root/children/<FILE_NAME_WITH_EXTENSION>/content')
+    .put(readStream)
+    .then((res) => {
+        console.log(res);
+    })
+    .catch((err) => {
+        console.log(err);
+    });
+```
+
+Migrate to this:
+
+```typescript
+let readStream = fs.createReadStream("<FILE_PATH>");
+client
+    .api('/me/drive/root/children/<FILE_NAME_WITH_EXTENSION>/content')
+    .put(readStream)
+    .then((res) => {
+        console.log(res);
+    })
+    .catch((err) => {
+        console.log(err);
+    });
+```
+
+If you are putting the json payload by explicitly mentioning the Content-Type, now you don't have to do that little extra work, *put* request method takes care of it.
+
+If you have code like this:
+
+```typescript
+const teamSettings = {  
+    memberSettings: {
+        allowCreateUpdateChannels: true
+    },
+    messagingSettings: {
+        allowUserEditMessages: true,
+        allowUserDeleteMessages: true
+    },
+    funSettings: {
+        allowGiphy: true,
+        giphyContentRating: "strict"
+    }
+};
+client
+    .api('/groups/${groupId}/team')
+    .put(teamSettings)
+    .header("Content-Type", "application/json")
+    .then((res) => {
+        console.log(res);
+    })
+    .catch((err) => {
+        console.log(err);
+    });
+
+```
+
+Migrate to this:
+
+```typescript
+const teamSettings = {  
+    memberSettings: {
+        allowCreateUpdateChannels: true
+    },
+    messagingSettings: {
+        allowUserEditMessages: true,
+        allowUserDeleteMessages: true
+    },
+    funSettings: {
+        allowGiphy: true,
+        giphyContentRating: "strict"
+    }
+};
+client
+    .api('/groups/${groupId}/team')
+    .put(teamSettings)
+    .then((res) => {
+        console.log(res);
+    })
+    .catch((err) => {
+        console.log(err);
+    });
+
 ```
