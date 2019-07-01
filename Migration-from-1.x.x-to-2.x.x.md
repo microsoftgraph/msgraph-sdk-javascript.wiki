@@ -47,6 +47,7 @@ If you have code like this:
 ```
 
 Migrate to this:
+
 Note: `graph-js-sdk-web.js` and `graph-js-sdk-core.js` are removed and `graph-js-sdk.js` should be used instead.
 
 ```html
