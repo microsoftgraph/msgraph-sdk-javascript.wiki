@@ -138,6 +138,7 @@ const authProvider = new MicrosoftGraph.MSALAuthenticationProvider(userAgentAppl
 ```
 
 Migrate to this:
+
 Note: Params for initializing `UserAgentApplication` got changed and `MSALAuthenticationProvider` is now renamed as `ImplicitMSALAuthenticationProvider`
 
 ```typescript
@@ -185,6 +186,7 @@ const authProvider = new MSALAuthenticationProvider(userAgentApplication, scopes
 ```
 
 Migrate to this:
+
 **[Note: Params for initializing `UserAgentApplication` got changed and `MSALAuthenticationProvider` is now renamed as `ImplicitMSALAuthenticationProvider`]**
 
 ```typescript
